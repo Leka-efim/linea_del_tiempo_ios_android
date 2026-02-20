@@ -1,0 +1,214 @@
+body {
+    background-color: #E6D4C7;
+    user-select: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    min-height: 200vh;
+    padding: 30px 20px;
+}
+
+h1 {
+    font-family: "Abril Fatface", serif;
+    font-weight: 400;
+    font-style: normal;
+    font-size: 62px;
+    margin: 0 0 18px 0;
+    padding: 0;
+    line-height: 1;
+    color: #273B3A;
+    text-align: center;
+}
+
+h2 {
+    margin: 0;
+    font-weight: 500;
+    color: #E6D4C7;
+    font-family: "Libre Baskerville", serif;
+    font-optical-sizing: auto;
+    font-style: normal;
+    font-size: 30px;
+    text-align: center;
+}
+
+p, .info_ios {
+    font-family: "Annapurna SIL", sans-serif;
+    font-size: 1rem;
+    margin: 6px 0 0 0;
+    text-align: center;
+}
+
+.info {
+    font-family: "Annapurna SIL", sans-serif;
+    font-size: 15px;
+    margin: 2px 0 0 0;
+    text-align: left;
+    color: #E6D4C7;
+}
+
+.card {
+    position: relative;
+    perspective: 1000px;
+    width: 430px;
+    height: 530px;
+    margin: 0;
+    flex: 0 0 320px;
+}
+
+.cards {
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    margin-left: 3%;
+    margin-top: 2%;
+}
+
+.card header { 
+    display: flex; 
+    justify-content: space-between;
+    align-items: center;
+    height: 40px; 
+    margin-bottom: 26px;
+}
+
+.card header h2 { 
+    font-size: 20px;
+    text-transform: capitalize;
+    left: 1%;
+}
+
+.card .front, .card .back {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    backface-visibility: hidden;
+    background: #273B3A;
+    border-radius: 16px;
+    padding: 44px 40px;
+    transition: 0.6s;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    align-items: center;
+    justify-content: flex-start;
+    box-shadow: 10px 10px 15px rgba(0.1,0.1,0.1,0.15);
+    border: none;
+    cursor: pointer;
+}
+
+.card .front {
+    align-items: center;
+}
+
+.card .back {
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    box-shadow: 10px 10px 15px rgba(0.1,0.1,0.1,0.15);
+    border: none;
+    cursor: pointer;
+}
+
+.back {
+    transform: rotateY(180deg);
+}
+
+input {
+    position: absolute;
+    scale: 0;
+}
+
+input:checked
+~ .card .back {
+    transform: rotateY(0);
+}
+
+input:checked
+~ .card .front {
+    transform: rotateY(-180deg);
+}
+
+.card var  {
+    font-style: normal; 
+    font-size: 80px; 
+    line-height: 1;
+}
+
+.card h3 { 
+    margin: 0 30px;
+}
+.card :is(h4, p) {
+    opacity: 0.8;
+    font-size: 18px;
+    margin: 4px 0;
+}
+
+.card-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+}
+
+.card-intro {
+    color: #E6D4C7;
+    opacity: 0.95;
+    font-size: 0.95rem;
+    margin: 6px 0 0;
+    text-align: center;
+}
+
+.card .back .info_ios,
+.card a.info_ios {
+    color: #E6D4C7;
+}
+
+.card .front img {
+    display: block;
+    margin: auto;
+    align-self: center;
+    max-width: 100%;
+    width: auto;
+    height: auto;
+    max-height: 240px;
+    object-fit: contain;
+}
+
+.button {
+    width: 300px;
+    margin: 16px auto; 
+    padding: 12px 20px;
+    background-color: #273B3A;
+    border-radius: 100px;
+    text-align: center;
+    font-size: 22px;
+    box-shadow: 10px 10px 15px rgba(0.1,0.1,0.1,0.15);
+    border: none;
+    cursor: pointer;
+    font-family: "Abril Fatface", serif;
+    color: #E6D4C7;
+    text-decoration: none;
+    display: block;
+    align-items: center;
+}
+
+.button:hover {
+    background-color: #273B3A;
+    transform: scale(1.10);
+}
+
+/* Reglas específicas por versión iOS para forzar el tamaño de las imágenes 
+#ios15 .card .front img,
+#ios16 .card .front img,
+#ios17 .card .front img,
+#ios18 .card .front img {
+    width: 200px !important;
+    height: auto !important;
+    object-fit: contain !important;
+}
